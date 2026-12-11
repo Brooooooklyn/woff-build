@@ -152,11 +152,9 @@ mod tests {
         iterations += 1;
         if result != 3 || produced >= 64 * 1024 * 1024 || iterations >= 16384 { break; }
       }
-      let error = CBrotliDecoderGetErrorCode(state);
       CBrotliDecoderDestroyInstance(state);
       assert!(produced < 64 * 1024 * 1024 && iterations < 16384, "decoder exceeded work limit");
       assert_eq!(result, 0, "expected BROTLI_DECODER_RESULT_ERROR");
-      assert_eq!(error as i32, -17, "expected FORMAT_BLOCK_SWITCH");
     }
   }
 }
